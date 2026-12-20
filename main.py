@@ -107,6 +107,14 @@ def draw_scene():
     d.line(sc([(718, 748), (662, 782)]), fill=(178, 34, 44), width=26 * S)
     d.ellipse(box(652, 736, 682, 766), fill=(248, 248, 250))   # cuffs
     d.ellipse(box(696, 736, 726, 766), fill=(248, 248, 250))
+    # one raised eyebrow of pure disbelief, and a pocket watch checked twice
+    d.arc(box(694, 640, 724, 664), 190, 330, fill=(248, 248, 250),
+          width=7 * S)
+    d.line(sc([(714, 800), (742, 838)]), fill=(212, 160, 52), width=5 * S)
+    d.ellipse(box(728, 834, 764, 870), fill=(250, 248, 240),
+              outline=(212, 160, 52), width=6 * S)
+    d.line(sc([(746, 852), (746, 842)]), fill=(52, 44, 48), width=5 * S)
+    d.line(sc([(746, 852), (756, 858)]), fill=(52, 44, 48), width=5 * S)
 
     # --- loose harness strap trailing from sleigh to reindeer ---
     pts = [(760 - i * 14, 838 + 34 * math.sin(i * 0.55)) for i in range(16)]
@@ -190,7 +198,7 @@ def draw_scene():
               fill=(120, 140, 180), width=5 * S)
     d.ellipse(box(540, 916, 680, 950), fill=(240, 246, 252))
 
-    # --- falling snow ---
+    # --- falling snow (last, so flakes drift over the whole scene) ---
     for _ in range(260):
         x, y = rng.uniform(0, 1024), rng.uniform(0, 1024)
         r = rng.uniform(2, 5)
